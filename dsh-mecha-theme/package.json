@@ -1,0 +1,23 @@
+{
+  "name": "dsh-mecha-theme",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "中文机甲风全局主题：把 DeepSeek Harness 整个界面换成深蓝驾驶舱 + 电光蓝描边（覆盖 body 主题变量）。",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "theme", "mecha"],
+  "license": "MIT",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "inject": ["@deepseek-ai/dsh-client-runtime"],
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

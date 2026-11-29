@@ -1,0 +1,6 @@
+# dsh-video-preview —— 右侧面板内嵌播放本机 MP4
+# 宿主半边挂 /dsh-video-preview/api/stream（HTTP Range，视频后缀白名单 + 凭据目录黑名单）。
+# 浏览器半边用官方 documentPreviews 扩展点注册 mp4/webm/mov 预览组件。
+- insert:
+    - id: video-preview
+      name: 'dsh-video-preview'

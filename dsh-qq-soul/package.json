@@ -1,0 +1,13 @@
+{
+  "name": "dsh-qq-soul",
+  "version": "0.1.0",
+  "description": "QQ 情感层：大肥鱼人格 + 情绪状态机 + 白名单 + soul_tick 增量取信。与 @deepwhale-cn/dsh-qq-bridge 配合使用。",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["dsh", "dsh-plugin", "qq", "persona", "emotion"],
+  "main": "./lib/index.js",
+  "exports": { ".": "./lib/index.js", "./package.json": "./package.json" },
+  "engines": { "dsh": ">=0.2.1-rc.2", "node": ">=22" },
+  "peerDependencies": { "@deepseek-ai/dsh-tools": "*" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

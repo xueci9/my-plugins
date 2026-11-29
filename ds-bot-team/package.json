@@ -1,0 +1,23 @@
+{
+  "name": "ds-bot-team",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "轻量组队层：Chief + Planner/Reviewer/Editor 三成员，复用现有 dsh-capabilities，数据隔离在 ~/.dsh/ds-bot-team",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "agent-team", "bot"],
+  "license": "MIT",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "inject": ["@deepseek-ai/dsh-client-runtime"],
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

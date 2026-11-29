@@ -1,0 +1,34 @@
+{
+  "name": "dsh-cutbay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "剪辑舱 CUTBAY：口播自动剪辑流水线工作台（蓝色机甲风）——文案→口播→去气口→素材→合成 五段式链路，本地 ffmpeg，零云端花费。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "video-editing",
+    "ffmpeg",
+    "pipeline"
+  ],
+  "license": "MIT",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ],
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

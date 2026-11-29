@@ -1,0 +1,8 @@
+# dsh-mecha-theme —— 全局机甲风主题
+#
+# 插入一行：本包自身。浏览器半边在 client apply 里注全局 CSS，
+# 覆盖 body 的 --dsw-alias-* 主题变量并强制深色。
+
+- insert:
+    - id: mecha-theme
+      name: 'dsh-mecha-theme'

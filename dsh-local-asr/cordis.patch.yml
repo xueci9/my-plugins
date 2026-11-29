@@ -1,0 +1,5 @@
+# dsh-local-asr —— 本地语音识别
+# 插入一行：本包自身（纯宿主插件，注册 transcribe_audio 工具 + HTTP 转写接口）
+- insert:
+    - id: local-asr
+      name: 'dsh-local-asr'

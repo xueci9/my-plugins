@@ -1,0 +1,23 @@
+{
+  "name": "dsh-sidebar-note",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "任务中侧栏补充：agent 跑任务时，你在侧栏输入补充信息，实时插进当前会话的下一步（steering）。",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "steering", "sidebar"],
+  "license": "MIT",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "inject": ["@deepseek-ai/dsh-client-runtime"],
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

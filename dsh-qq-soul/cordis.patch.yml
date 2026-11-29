@@ -1,0 +1,9 @@
+# dsh-qq-soul bundle patch.
+#
+# 插入一行：本包自身（宿主插件 lib/index.js）。
+# 注册 soul_tick / soul_status 工具：增量读取 qq-bridge 入站，
+# 维护大肥鱼情绪状态机（落盘），产出人格上下文给 agent 生成回复。
+
+- insert:
+    - id: qq-soul
+      name: dsh-qq-soul

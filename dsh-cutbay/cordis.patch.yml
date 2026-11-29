@@ -1,0 +1,8 @@
+# dsh-cutbay —— 剪辑舱（口播自动剪辑流水线工作台）
+#
+# 插入一行：本包自身。dsh-client-modules 会在 name=包名的行上
+# 挂载浏览器半边（lib/client.js → 剪辑舱主面板页）。
+
+- insert:
+    - id: cutbay
+      name: 'dsh-cutbay'

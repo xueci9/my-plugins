@@ -1,0 +1,19 @@
+{
+  "name": "dsh-local-asr",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "本地语音识别插件：SenseVoice+sherpa-onnx 离线转写（零密钥零联网）。提供 transcribe_audio 工具 + /api/transcribe + 聊天框语音输入麦克风按钮。",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "asr", "speech-to-text", "voice"],
+  "license": "MIT",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "inject": ["@deepseek-ai/dsh-client-runtime"], "platform": "web", "immediately": true }
+  }
+}

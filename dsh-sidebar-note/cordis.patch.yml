@@ -1,0 +1,8 @@
+# dsh-sidebar-note —— 任务中侧栏补充
+#
+# 插入一行：本包自身。宿主半边提供 /dsh-sidebar-note/api/steer，
+# 浏览器半边在右下角浮出一个「补充」按钮，提交即把内容注入当前会话下一步。
+
+- insert:
+    - id: sidebar-note
+      name: 'dsh-sidebar-note'

@@ -1,0 +1,10 @@
+# dsh-qzone-soul bundle patch.
+#
+# 插入一行：本包自身（宿主插件 lib/index.js）。
+# 注册 qzone_publish_mood / qzone_recent / set_signature 工具：
+# 直接调 OneBot v11 HTTP（127.0.0.1:3000）的 QZone 扩展动作，
+# 幂等表落盘 ~/.dsh/qq-soul/qzone-ledger.json 防超时重发。
+
+- insert:
+    - id: qzone-soul
+      name: dsh-qzone-soul

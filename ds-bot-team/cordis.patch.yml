@@ -1,0 +1,6 @@
+# ds-bot-team —— 轻量组队层
+# 插入一行：本包自身（宿主侧注册工具/服务/客户端）
+
+- insert:
+    - id: ds-bot-team
+      name: 'ds-bot-team'

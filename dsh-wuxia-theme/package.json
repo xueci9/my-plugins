@@ -1,0 +1,23 @@
+{
+  "name": "dsh-wuxia-theme",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "江湖战场武侠风全局主题 + CG 开场动画：墨黑宣纸底、朱砂与鎏金，启动时播放将领怒吼 CG，怒吼后揭幕进入主界面。",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "theme", "wuxia", "intro"],
+  "license": "MIT",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "inject": ["@deepseek-ai/dsh-client-runtime"],
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

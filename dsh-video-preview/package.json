@@ -1,0 +1,26 @@
+{
+  "name": "dsh-video-preview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "在 DSH 右侧预览面板内嵌播放本机视频（MP4/WebM/MOV），宿主 HTTP 流支持拖动进度，不跳出应用。",
+  "keywords": ["dsh", "dsh-plugin", "video", "mp4", "preview"],
+  "license": "MIT",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+        "@deepseek-ai/dsh-client-runtime"
+      ],
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

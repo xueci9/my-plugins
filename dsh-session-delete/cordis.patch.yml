@@ -1,0 +1,6 @@
+# dsh-session-delete —— 会话三点菜单加「删除对话」
+# 宿主半边挂 /dsh-session-delete/api/delete：先备份会话目录到 ~/.dsh/_trash，再改注册表、删正文、清缓存。
+# 浏览器半边用官方 contextMenus 服务在会话菜单加一项，带二次确认弹窗。
+- insert:
+    - id: session-delete
+      name: 'dsh-session-delete'

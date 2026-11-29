@@ -1,0 +1,8 @@
+# dsh-wuxia-theme —— 江湖武侠风主题 + CG 开场动画
+#
+# 插入一行：本包自身。浏览器半边在 client apply 里注入全局 CSS 与开场遮罩。
+# 主题变量命中 body / body[data-ds-dark-theme]（与 dsh-mecha-theme 同一处已验证）。
+
+- insert:
+    - id: wuxia-theme
+      name: 'dsh-wuxia-theme'
