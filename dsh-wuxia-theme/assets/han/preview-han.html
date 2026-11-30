@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>玄旗内壁 · v0.6.0 预览</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Microsoft YaHei UI", "PingFang SC", sans-serif;
+    background:
+      radial-gradient(1200px 560px at 50% -10%, rgba(255,255,255,.62), transparent 62%),
+      linear-gradient(180deg,#f0eadc 0%,#ebe3d2 52%,#e6ddc9 100%);
+    color: #23201a; overflow: hidden;
+  }
+
+  /* ── 玄旗动态背景（与插件内参数一致）── */
+  #dsh-wuxia-bg {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    opacity: .80;
+    mix-blend-mode: multiply;
+    filter: contrast(1.02) saturate(1.0) brightness(1.0);
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, transparent 33%, #000 60%),
+      linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
+    mask-image:
+      linear-gradient(to right, transparent 0%, transparent 33%, #000 60%),
+      linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  #dsh-wuxia-bg video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ── 界面骨架 ── */
+  .frame { position: relative; z-index: 2; display: flex; height: 100%; }
+  .sidebar {
+    width: 248px; background: rgba(228,220,201,.94);
+    border-right: 1px solid rgba(60,52,38,.12);
+    padding: 18px 14px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .brand {
+    font-family: "SimSun","STSong",serif; font-weight: 700; font-size: 17px;
+    letter-spacing: .22em; color: #23201a; margin-bottom: 18px; padding-left: 6px;
+  }
+  .brand em { font-style: normal; color: #a8352a; }
+  .sec { font-size: 11px; color: #9a9080; letter-spacing: .18em; margin: 14px 0 8px; padding-left: 6px; }
+  .item {
+    padding: 9px 10px; border-radius: 3px; font-size: 13px; color: #3a352c;
+    letter-spacing: .04em; cursor: default;
+  }
+  .item.on { background: #d7cdb7; }
+  .item:hover { background: rgba(60,52,38,.055); }
+
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .topbar {
+    height: 52px; display: flex; align-items: center; padding: 0 26px;
+    border-bottom: 1px solid rgba(60,52,38,.13);
+  }
+  .topbar .t { font-family: "SimSun",serif; font-size: 15px; letter-spacing: .16em; color: #23201a; }
+  .topbar .tag {
+    margin-left: 12px; font-size: 11px; color: #a8352a;
+    border: 1px solid rgba(168,53,42,.42); padding: 2px 7px; border-radius: 2px; letter-spacing: .1em;
+  }
+
+  .chat { flex: 1; overflow: auto; padding: 30px 34px 10px; }
+  .row { display: flex; margin-bottom: 22px; }
+  .row.me { justify-content: flex-end; }
+  .bubble {
+    max-width: 62%; padding: 13px 16px; border-radius: 4px; font-size: 13.5px;
+    line-height: 1.85; color: #2c2820;
+    background: rgba(255,253,247,.82); border: 1px solid rgba(60,52,38,.10);
+  }
+  .row.me .bubble { background: rgba(219,209,187,.88); }
+  .bubble p + p { margin-top: 8px; }
+  .k { color: #8f3226; }
+
+  .composer { padding: 12px 34px 26px; }
+  .box {
+    background: rgba(255,253,247,.88); border: 1px solid rgba(60,52,38,.18);
+    border-radius: 5px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+  }
+  .box .ph { flex: 1; font-size: 13px; color: #9a9080; letter-spacing: .04em; }
+  .send {
+    background: #a8352a; color: #fdf9f1; font-size: 12.5px; letter-spacing: .10em;
+    padding: 7px 16px; border-radius: 3px;
+  }
+  .hintline { text-align: center; font-size: 11px; color: #a39a89; margin-top: 10px; letter-spacing: .06em; }
+</style>
+</head>
+<body>
+
+<div id="dsh-wuxia-bg">
+  <video src="file:///C:/Users/%USERNAME%/Documents/deepseek-harness/default-workspace/dsh-wuxia-theme/assets/han/han-bg-loop2.mp4"
+         poster="file:///C:/Users/%USERNAME%/Documents/deepseek-harness/default-workspace/dsh-wuxia-theme/assets/han/poster-han.jpg"
+         autoplay muted loop playsinline></video>
+</div>
+
+<div class="frame">
+  <div class="sidebar">
+    <div class="brand">未央<em>·</em>书案</div>
+    <div class="sec">今日</div>
+    <div class="item on">漠北战报整理</div>
+    <div class="item">口播稿第三版</div>
+    <div class="item">知识库周检</div>
+    <div class="sec">近七日</div>
+    <div class="item">插件仓库整理</div>
+    <div class="item">玄旗主题改造</div>
+    <div class="item">数据对账</div>
+    <div class="item">选题拆解</div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="t">漠北战报整理</div>
+      <div class="tag">宣纸 · 玄</div>
+    </div>
+
+    <div class="chat">
+      <div class="row">
+        <div class="bubble">
+          <p>把这份战报整理成三条要点，涉及我方阵亡数的那条单独标出来。</p>
+        </div>
+      </div>
+      <div class="row me">
+        <div class="bubble">
+          <p>已整理成三条。</p>
+          <p>一、粮道自朔方北出三百里，沿途两处烽燧无守。<br>
+             二、骑阵折损约一成，多为轻骑。<br>
+             三、<span class="k">阵亡四百七十三人</span>，其中边郡兵三百余，余为刑徒。</p>
+          <p>第三条即你点的那条，已单独标红。</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="bubble">
+          <p>阵亡数为什么比上次报的高？</p>
+        </div>
+      </div>
+      <div class="row me">
+        <div class="bubble">
+          <p>因为上次只计了在册的正卒，刑徒与随军民夫未入册。这次的四百七十三人含这两类。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="box">
+        <div class="ph">说点什么…</div>
+        <div class="send">发送</div>
+      </div>
+      <div class="hintline">背景为循环动图，十二秒一轮</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

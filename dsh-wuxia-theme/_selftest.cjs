@@ -66,6 +66,17 @@ console.log('PASS: apply() 未抛错');
 const styleEl = document.getElementById('dsh-wuxia-style');
 console.log('PASS: 样式节点注入 =', !!styleEl, ', CSS 长度 =', styleEl ? styleEl.textContent.length : 0);
 
+const bg = document.getElementById('dsh-wuxia-bg');
+console.log('PASS: 动态背景层插入 =', !!bg);
+if (bg) {
+  const bv = bg.children.find(c => c.tagName === 'video');
+  console.log('      video 子节点 =', !!bv,
+    ', muted =', bv ? !!bv.muted : '-',
+    ', loop =', bv ? !!bv.loop : '-',
+    ', data-ready =', bg.getAttribute('data-ready'));
+  if (!bv || !bv.muted || !bv.loop) process.exitCode = 1;
+}
+
 const intro = document.getElementById('dsh-wuxia-intro');
 console.log('PASS: 开场遮罩插入 =', !!intro);
 if (intro) {
@@ -101,7 +112,12 @@ if (styleEl) {
     '水墨只占右半': css.includes('mask-image: linear-gradient(to right'),
     '宋体标题': css.includes('Songti SC'),
     '图标墨化': css.includes('saturate(.34) contrast(1.12)'),
-    '跳过提示': css.includes('dsh-wx-hint')
+    '跳过提示': css.includes('dsh-wx-hint'),
+    '动态背景浓度变量': css.includes('--dsh-wx-video-opacity'),
+    '背景层选择器': css.includes('#dsh-wuxia-bg'),
+    '视频兜底开关': css.includes('html.dsh-wx-novideo body::after'),
+    '静态图默认隐藏': css.includes('display: none'),
+    '双层遮罩': css.includes('mask-composite: intersect')
   };
   let ok = true;
   for (const k in checks) { if (!checks[k]) { ok = false; } console.log((checks[k] ? 'PASS' : 'FAIL') + ': CSS 含' + k); }
