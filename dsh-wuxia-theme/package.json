@@ -1,10 +1,10 @@
 {
   "name": "dsh-wuxia-theme",
-  "version": "0.1.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
-  "description": "江湖战场武侠风全局主题 + CG 开场动画：墨黑宣纸底、朱砂与鎏金，启动时播放将领怒吼 CG，怒吼后揭幕进入主界面。",
-  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "theme", "wuxia", "intro"],
+  "description": "汉军千军万马武侠主题：全屏战阵视频背景 + 完全无框的文字层（纯白字 + 黑色描边阴影），背景零遮挡、文字始终可读；附带 CG 开场与运行时样式强制覆盖。",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "theme", "wuxia", "han", "video-background", "readability"],
   "license": "MIT",
   "main": "./lib/index.js",
   "exports": {
