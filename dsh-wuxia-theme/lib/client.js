@@ -24,7 +24,7 @@ window.__ModuleLoader__.load({
       var DEFAULTS = {
         assets: {
           // 本地素材目录（仅在线上地址不可用时兜底）。别人用请改成自己的路径。
-          baseDir: 'file:///C:/Users/%USERNAME%/Documents/deepseek-harness/default-workspace/dsh-wuxia-theme/assets/'
+          baseDir: ''
         },
         intro: {
           enabled: true,                                              // 关掉就没有开场，直接进界面
@@ -94,7 +94,7 @@ window.__ModuleLoader__.load({
 
       var DATA_BG = '';
       var ONLINE_BG = CFG.background.video;
-      var FILE_BG = CFG.background.localFile ? encodeURI(BASE_DIR + CFG.background.localFile) : '';
+      var FILE_BG = (BASE_DIR && CFG.background.localFile) ? encodeURI(BASE_DIR + CFG.background.localFile) : '';
       var BG_ID = 'dsh-wuxia-bg';
 
       var T_RISE_MIN = CFG.intro.riseMinMs;      // 最早升起

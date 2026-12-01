@@ -1,13 +1,30 @@
 {
   "name": "dsh-qzone-soul",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "QQ 空间侧车：发说说（ugc_right=16 部分好友可见 + target_uins）、幂等防重发、改签名。走 OneBot v11 扩展动作（SnowCat QZone 全家桶）。",
   "type": "module",
   "license": "MIT",
-  "keywords": ["dsh", "dsh-plugin", "qzone", "onebot"],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "qzone",
+    "onebot"
+  ],
   "main": "./lib/index.js",
-  "exports": { ".": "./lib/index.js", "./package.json": "./package.json" },
-  "engines": { "dsh": ">=0.2.1-rc.2", "node": ">=22" },
-  "peerDependencies": { "@deepseek-ai/dsh-tools": "*" },
-  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2",
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
 }

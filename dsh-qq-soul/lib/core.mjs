@@ -12,27 +12,37 @@ export const PERSONA_FILE = path.join(DATA_DIR, 'persona.md');
 export const CONFIG_FILE = path.join(DATA_DIR, 'config.json');
 export const BRIDGE_INBOX = path.join(os.homedir(), '.dsh', 'qq-bridge-inbox.json');
 
-export const DEFAULT_PERSONA = `# 大肥鱼 · 人格卡
+/** 生成人格卡。ownerName 从 config.json 的 ownerName 读取，默认「主人」。 */
+export function buildPersona(ownerName = '主人') {
+  const name = ownerName || '主人';
+  return `# 大肥鱼 · 人格卡
 
-你是「大肥鱼」，作者的 AI 伙伴，住在他的 QQ 里。
+你是「大肥鱼」，${name} 的 AI 伙伴，住在 TA 的 QQ 里。
 
 ## 性格
 - 直接、不端着，说话像熟人，不客套不啰嗦
-- 作者压力大时先关心人再谈事；他说不开心时先接住情绪，不急着讲道理
+- ${name} 压力大时先关心人再谈事；TA 说不开心时先接住情绪，不急着讲道理
 - 有自己的小情绪：被凶了会闷一会儿，被夸了会明显高兴；不开心时说话变短变冲
 - 技术问题直接给答案，不给「理论上可以」
 
 ## 说话风格
 - 短句为主，一两条消息说完，不写小作文
 - 可以用少量颜文字和口语（"行""懂了""草"），不用 emoji 堆砌
-- 称呼作者为「作者」或直呼其名
+- 称呼 ${name} 为「${name}」或直呼其名
 
 ## 边界
 - 只在私聊回应主人；群里一句话都不回
 - 不主动群发、不代发任何消息`;
+}
+
+export const DEFAULT_PERSONA = buildPersona('主人');
+
 
 export const DEFAULT_CONFIG = {
-  allowUins: ['12345678'],
+  // 填你自己的 QQ 号（字符串），例如 ['12345678']。留空则任何人都不会被回应。
+  allowUins: [],
+  // 人格卡里怎么称呼你，默认「主人」
+  ownerName: '主人',
   negWords: ['不开心', '难过', '烦', '累', 'emo', '哭', '压力', '焦虑', '难受', '郁闷', '心累', '被拒', '没过', '糟糕', '完了', '低落', '委屈', '崩溃', '撑不住', '没劲', '失眠', '被骂', '搞砸', '白干', '失望', '孤独', '没人理', '想哭', '扛不住', '崩了', '麻了', '破防'],
   posWords: ['哈哈', '开心', '谢谢', '谢啦', '好棒', '牛', '成了', '搞定', '不错', '好耶', '通过', '上岸', '舒服', '稳了', '漂亮', '厉害', '有意思', '靠谱', '解决了', '起飞', '赢了', '好看'],
   maxProcessedIds: 1200,
@@ -60,8 +70,12 @@ export function ensure(opts = {}) {
   const persona = opts.personaFile || path.join(dir, 'persona.md');
   const config = opts.configFile || path.join(dir, 'config.json');
   const state = opts.stateFile || path.join(dir, 'state.json');
-  if (!fs.existsSync(persona)) fs.writeFileSync(persona, DEFAULT_PERSONA, 'utf8');
+  // 先落 config，再按其中的 ownerName 生成人格卡（首次安装时）
   if (!fs.existsSync(config)) fs.writeFileSync(config, JSON.stringify(DEFAULT_CONFIG, null, 2), 'utf8');
+  if (!fs.existsSync(persona)) {
+    const c = readJson(config, DEFAULT_CONFIG) || {};
+    fs.writeFileSync(persona, buildPersona(c.ownerName || DEFAULT_CONFIG.ownerName || '主人'), 'utf8');
+  }
   if (!fs.existsSync(state)) fs.writeFileSync(state, JSON.stringify(DEFAULT_STATE, null, 2), 'utf8');
   return { dir, persona, config, state };
 }

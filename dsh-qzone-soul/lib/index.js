@@ -72,8 +72,10 @@ function 建发布工具() {
     execute: async (args) => {
       const content = String(args?.content || '').trim();
       if (!content) return '失败：正文为空';
+      // 不设默认接收人：必须显式传 target_uins，避免误发或把作者账号写死在代码里
+      if (!args?.target_uins) return '失败：必须指定 target_uins（目标 QQ 号，可为逗号分隔多个），例如 target_uins:"12345678"';
       const ugc = Number(args?.ugc_right) || 16;
-      const targets = String(args?.target_uins || '12345678').split(',').map((s) => s.trim()).filter(Boolean);
+      const targets = String(args?.target_uins || '').split(',').map((s) => s.trim()).filter(Boolean);
       const dry = args?.dry_run !== false;
       const head40 = content.slice(0, 40);
 

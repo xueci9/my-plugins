@@ -14,6 +14,6 @@ const raw = readJson(BRIDGE_INBOX, []);
 const all = Array.isArray(raw) ? raw : (Array.isArray(raw.消息) ? raw.消息 : []);
 const newMsgs = collectNewMessages(all, state, cfg);
 if (newMsgs.length) updateEmotion(state, newMsgs.map((m) => m.文本), Date.now(), cfg);
-for (const m of newMsgs) addMemory(state, `作者：${m.文本.slice(0, 80)}`, cfg);
+for (const m of newMsgs) addMemory(state, `${(cfg && cfg.ownerName) || '主人'}：${m.文本.slice(0, 80)}`, cfg);
 saveState(state);
 console.log(renderTickOutput(state, persona, newMsgs, cfg));

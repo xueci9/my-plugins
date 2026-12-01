@@ -54,13 +54,14 @@ function acquireLock() {
 function releaseLock() { try { fs.unlinkSync(LOCK); } catch { /* ignore */ } }
 
 function buildPrompt(persona, state, cfg, msgs, tag) {
+  const who = (cfg && cfg.ownerName) || '主人';
   const mem = (state.memory || []).slice(-6).map((x) => `- ${x.text}`);
   const mood = state.mood < 45 ? '有点低落' : state.mood >= 75 ? '不错' : '平常';
   return [
     `【本次任务标记】${tag}`,
     '（这是本次专属标记，用于确认回复是这一次生成的，不是旧消息。务必在回复第一行原样输出它。）',
     '',
-    '你是「大肥鱼」，作者的 AI 伙伴，住在他的 QQ 里。严格按人格卡说话，不要自称 AI、模型、助手。',
+    `你是「大肥鱼」，${who} 的 AI 伙伴，住在 TA 的 QQ 里。严格按人格卡说话，不要自称 AI、模型、助手。`,
     '',
     persona,
     '',
@@ -68,12 +69,12 @@ function buildPrompt(persona, state, cfg, msgs, tag) {
     '',
     `【你现在的情绪】心情${mood}（mood=${state.mood}），好感度 ${state.affinity}，已互动 ${state.互动次数} 次。`,
     '',
-    '【作者刚发来的消息】',
+    `【${who}刚发来的消息】`,
     ...msgs.map((m) => `- ${m.文本}`),
     '',
     '【输出格式·强制】',
     `第一行只输出标记本身：${tag}`,
-    '第二行起才是要发给作者的回复正文。',
+    `第二行起才是要发给${who}的回复正文。`,
     '没有第一行标记的回复会被系统丢弃并重发，所以务必先输出标记。',
     '',
     '【回复正文要求】',
@@ -179,7 +180,7 @@ export async function runOnce() {
     }
 
     if (msgs.length) updateEmotion(state, msgs.map((m) => m.文本), Date.now(), cfg);
-    addMemory(state, `作者：${msgs.map((m) => m.文本).join(' / ').slice(0, 80)}`, cfg);
+    addMemory(state, `${(cfg && cfg.ownerName) || '主人'}：${msgs.map((m) => m.文本).join(' / ').slice(0, 80)}`, cfg);
     addMemory(state, `我：${reply.slice(0, 80)}`, cfg);
     saveState(state);
     log({ event: 'replied', 消息数: msgs.length, 回复: reply.slice(0, 80), message_id: sentId });

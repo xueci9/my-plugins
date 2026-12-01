@@ -17,12 +17,13 @@ const opts = {
   inboxFile: path.join(tmp, 'inbox.json'),
 };
 ensure(opts);
-const cfg = loadConfig(opts);
+// 测试用固定白名单，不依赖默认配置里是否填了真实 QQ 号
+const cfg = { ...loadConfig(opts), allowUins: ['10000'] };
 const fresh = () => ({ ...DEFAULT_STATE, processedIds: [], memory: [] });
 let pass = 0;
 const check = (name, fn) => { try { fn(); console.log('PASS', name); pass++; } catch (e) { console.log('FAIL', name, '|', e.message); } };
 
-const mk = (mid, text = '测试', uid = '12345678') => ({
+const mk = (mid, text = '测试', uid = '10000') => ({
   post_type: 'message', message_type: 'private', message_id: mid,
   时刻: '2026-11-14T10:00:00.000Z', user_id: uid, 文本: text, time: 1,
 });
@@ -63,7 +64,7 @@ check('C 重复 mid 第二次不重复处理', () => {
 check('D 噪声过滤：notice、无mid、群聊、陌生人全跳过', () => {
   const state = fresh();
   const all = [
-    { post_type: 'notice', message_type: '', message_id: null, 文本: '通知', user_id: '12345678' },
+    { post_type: 'notice', message_type: '', message_id: null, 文本: '通知', user_id: '10000' },
     mk(null, '无mid'),
     { ...mk('G-1'), message_type: 'group' },
     mk('S-1', '陌生人', '999999999'),
@@ -84,7 +85,7 @@ check('F 负面词降 mood、正面词升 mood、记忆写入', () => {
   const before = state.mood;
   updateEmotion(state, ['哈哈搞定了，谢谢'], Date.now(), cfg);
   assert.ok(state.mood > before, 'mood 应回升');
-  addMemory(state, '作者说他今天压力很大', cfg);
+  addMemory(state, '主人说他今天压力很大', cfg);
   assert.equal(state.memory.length, 1);
 });
 
