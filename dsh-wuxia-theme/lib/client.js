@@ -225,6 +225,8 @@ window.__ModuleLoader__.load({
 '[class*="sidebar" i], aside, [class*="bt-leftcol"] { background-color: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-right: 0 solid transparent !important; box-shadow: none !important; }',
 '[class*="mP3x-q_frame"] { background-color: transparent !important; position: relative !important; z-index: 1 !important; }',
 '[class*="composerSeat"], [class*="composerStack"], [class*="an3WzG_body"], [class*="an3WzG_root"], [class*="Zuoq9q_layer"], [class*="scrollBody"] { background: transparent !important; background-image: none !important; -webkit-mask-image: none !important; mask-image: none !important; }',
+'html body [class*="an3WzG_header"] { background: transparent !important; background-image: none !important; box-shadow: none !important; border-bottom: 0 !important; }',
+'html body [class*="an3WzG_header"]::before, html body [class*="an3WzG_header"]::after { background: none !important; background-image: none !important; box-shadow: none !important; border: 0 !important; }',
 '[class*="dsh-bot-dock"] { background-color: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border: 0 !important; box-shadow: none !important; }',
 '[class*="GRgSLq_card"] { background-color: transparent !important; background-image: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border: 0 !important; box-shadow: none !important; }',
 '[class*="GRgSLq_root"] { background-color: transparent !important; background-image: none !important; }',
@@ -560,6 +562,12 @@ window.__ModuleLoader__.load({
               return false;
             };
             var wxPaint = function () {
+              try {
+                var late = document.getElementById('dsh-wuxia-late');
+                if (!late) { late = document.createElement('style'); late.id = 'dsh-wuxia-late'; }
+                late.textContent = 'html body [class*="an3WzG_header"]::before, html body [class*="an3WzG_header"]::after{background:none!important;background-image:none!important;box-shadow:none!important;border:0!important}html body [class*="an3WzG_header"]{background:transparent!important;background-image:none!important;box-shadow:none!important}';
+                (document.head || document.documentElement).appendChild(late);
+              } catch (e0) {}
               wxPanels();
               wxClearSidebar();
               var root = document.body;
