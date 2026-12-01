@@ -100,7 +100,60 @@ font: {
 
 ---
 
-## 三、装好之后想确认有没有生效
+## 三、三套现成配方（复制到控制台就能试）
+
+### 冷蓝·雪夜
+
+```js
+__wuxia.setConfig({
+  palette: { bg: '#06080c', ink: '#eaf2ff', dim: 'rgba(234,242,255,.72)', text: '#ffffff', gold: 'rgba(120,170,255,.2)', accent: '#7fb6ff', code: '#bdd8ff' },
+  font: { title: '"Source Han Serif SC", "Noto Serif SC", serif' }
+})
+```
+
+### 暖金·黄昏
+
+```js
+__wuxia.setConfig({
+  palette: { bg: '#0e0903', ink: '#ffe8c0', dim: 'rgba(255,232,192,.72)', text: '#fff2d0', gold: 'rgba(230,170,80,.26)', accent: '#ff9a3c', code: '#ffd8a6' },
+  font: { title: 'KaiTi, STKaiti, "楷体", serif' }
+})
+```
+
+### 朱红·战场
+
+```js
+__wuxia.setConfig({
+  palette: { bg: '#0a0505', ink: '#f6e8e2', dim: 'rgba(246,232,226,.7)', text: '#fff5f2', gold: 'rgba(200,70,50,.3)', accent: '#e05a3c', code: '#ffbfa8' },
+  font: { title: '"SimSun", "STSong", serif' }
+})
+```
+
+三套都只动配色和字体，不动视频。想同时换视频，把 `intro.video` 和 `background.video` 一起写进去。
+
+---
+
+## 四、目录结构
+
+```
+dsh-wuxia-theme/
+├── lib/
+│   ├── client.js          ← 主文件。配置块在最上面，改固定值改这里
+│   └── index.js           ← 宿主侧入口，不用动
+├── assets/
+│   ├── wuxia-intro.mp4    ← 默认开场片（也可内嵌在 client.js 里当兜底）
+│   └── han/han-bg-v4.mp4  ← 默认背景片
+├── package.json           ← 版本号、描述
+├── cordis.patch.yml       ← 插件挂载声明
+├── README.md              ← 你在看的这份
+└── CHANGELOG.md           ← 每次改了什么
+```
+
+**只改 `lib/client.js` 顶部的 `DEFAULTS`，别的地方不用碰。**
+
+---
+
+## 五、装好之后想确认有没有生效
 
 打开开发者工具，执行：
 
@@ -112,7 +165,7 @@ __wuxia.status()
 
 ---
 
-## 四、常见问题
+## 六、常见问题
 
 **顶部或底部出现一条白边**
 说明页面底色漏出来了。把 `palette.bg` 调成和背景视频上下边缘接近的颜色。
@@ -128,7 +181,7 @@ __wuxia.status()
 
 ---
 
-## 五、素材要求速查
+## 七、素材要求速查
 
 | 用途 | 格式 | 建议规格 |
 | --- | --- | --- |
