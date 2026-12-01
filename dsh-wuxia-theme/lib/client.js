@@ -15,7 +15,6 @@ window.__ModuleLoader__.load({
       var BUILD = 'v0.6.0';
       var STYLE_ID = 'dsh-wuxia-style';
       var INTRO_ID = 'dsh-wuxia-intro';
-      var STATE_KEY = 'dsh-wuxia-intro-played';
       var BASE_DIR = 'file:///C:/Users/%USERNAME%/Documents/deepseek-harness/default-workspace/dsh-wuxia-theme/assets/';
 
       var FILE_VIDEO = 'https://aka.doubaocdn.com/s/5VjR3w8p5S';
@@ -29,7 +28,7 @@ window.__ModuleLoader__.load({
 
       var T_RISE_MIN = 280;     // 最早升起
       var T_RISE_WAIT = 2200;   // 最多等可播多久
-      var T_HARD_REVEAL = 22000;
+      var T_HARD_REVEAL = 12000;
 
       var state = {
         video: null, revealed: false, risen: false,
@@ -215,12 +214,12 @@ window.__ModuleLoader__.load({
 '  background: #0a0806 !important;',
 '  color: #f8f4ea !important;',
 '}',
-'html { color-scheme: light !important; }',
+'html { color-scheme: dark !important; }',
 
 /* ═══════ 汉军主题 · 统一底板系统 v7（整段重写）═══════ */
 ':root { --wx-ink: #f8f4ea; --wx-dim: rgba(248,244,234,.74); --wx-glass: rgba(18,14,10,.68); --wx-line: rgba(214,178,112,.22); }',
 'html body :is(p, li, td, th, h1, h2, h3, h4, h5, h6, label, strong, b, em, small, span, div, a, blockquote, figcaption, summary) { color: var(--wx-ink) !important; }',
-'html body [class*="bt-bubble"], html body [class*="_bubble_"], html body [class*="bt-fail"], html body [class*="bt-event"], html body [class*="bt-ustack"], html body [class*="GRgSLq_card"] { background-color: var(--wx-glass) !important; -webkit-backdrop-filter: blur(22px) saturate(1.10) !important; backdrop-filter: blur(22px) saturate(1.10) !important; border: 1px solid var(--wx-line) !important; border-radius: 12px !important; }',
+'html body [class*="bt-bubble"], html body [class*="_bubble_"], html body [class*="bt-fail"], html body [class*="bt-event"], html body [class*="bt-ustack"], html body [class*="GRgSLq_card"] { background-color: transparent !important; background-image: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }',
 '[class*="centerCol"], [class*="centerCol"] [class*="_root"], [class*="emptyTabHost"], [class*="_boot_"] { background-color: transparent !important; }',
 '[class*="sidebar" i], aside, [class*="bt-leftcol"] { background-color: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-right: 0 solid transparent !important; box-shadow: none !important; }',
 '[class*="mP3x-q_frame"] { background-color: transparent !important; position: relative !important; z-index: 1 !important; }',
@@ -235,7 +234,6 @@ window.__ModuleLoader__.load({
 
 'html body code, html body pre { color: #ffd8a6 !important; background-color: rgba(0,0,0,.46) !important; border-radius: 6px !important; }',
 'html body ::placeholder { color: var(--wx-dim) !important; }',
-'html body [class*="dsh-bot-dock"] { background-color: rgba(18,14,10,.62) !important; -webkit-backdrop-filter: blur(16px) !important; backdrop-filter: blur(16px) !important; border: 1px solid rgba(214,178,112,.18) !important; border-radius: 10px !important; }',
 'html body [class*="bt-event"], html body [class*="bt-event"] *, html body [class*="bt-fail"] *, html body [class*="bt-ustack"] *, html body [class*="bt-bubble"] * { color: #ffffff !important; }',
 '[class*="bottomRow"] { background-color: transparent !important; }',
 ':root { --dsw-elevation-soft: 0 2px 12px rgba(60,52,38,.14); }',
@@ -292,20 +290,21 @@ window.__ModuleLoader__.load({
 
 /* ── 图标：亮底上压成墨色（currentColor 自动跟随，写死浅色的用 brightness 兜住）── */
 'button svg, a svg, [role="button"] svg {',
-'  filter: saturate(.34) contrast(1.12) brightness(.66);',
+'  filter: saturate(.55) contrast(1.04) brightness(1.16);',
 '  transition: filter .18s ease, opacity .18s ease;',
 '}',
 'button:hover svg, a:hover svg, [role="button"]:hover svg {',
-'  filter: saturate(.5) contrast(1.08) brightness(.48);',
+'  filter: saturate(.7) contrast(1.02) brightness(1.45);',
 '}',
 '[class*="icon" i] svg, [class*="Icon" i] svg {',
-'  filter: saturate(.30) contrast(1.10) brightness(.70);',
+'  filter: saturate(.55) contrast(1.02) brightness(1.10);',
 '}',
 
 /* ── 输入与按钮 ── */
 'input, textarea, select {',
-'  background: var(--dsw-specific-input-major, rgba(255,253,247,.82)) !important; color: #23201a !important;',
-'  border-color: rgba(60,52,38,.16) !important;',
+'  background: transparent !important; background-color: transparent !important;',
+'  color: #f8f4ea !important; caret-color: #f8f4ea !important;',
+'  border-color: rgba(255,255,255,.16) !important;',
 '}',
 'input:focus, textarea:focus {',
 '  border-color: rgba(168,53,42,.62) !important;',
@@ -315,14 +314,14 @@ window.__ModuleLoader__.load({
 
 /* ── 滚动条 ── */
 '*::-webkit-scrollbar { width: 9px; height: 9px; }',
-'*::-webkit-scrollbar-track { background: #e4dcc9; }',
+'*::-webkit-scrollbar-track { background: rgba(255,255,255,.035); }',
 '*::-webkit-scrollbar-thumb {',
-'  background: linear-gradient(180deg, rgba(96,84,66,.42), rgba(168,53,42,.38));',
-'  border-radius: 1px; border: 2px solid #e4dcc9;',
+'  background: linear-gradient(180deg, rgba(255,255,255,.30), rgba(196,96,74,.32));',
+'  border-radius: 4px; border: 2px solid transparent; background-clip: padding-box;',
 '}',
-'a { color: #8f3226; }',
-'::selection { background: rgba(168,53,42,.16); color: #1d1a15; }',
-'hr, [role="separator"] { border-color: rgba(60,52,38,.13) !important; }',
+'a { color: #e8b07a; }',
+'::selection { background: rgba(196,96,74,.42); color: #ffffff; }',
+'hr, [role="separator"] { border-color: rgba(255,255,255,.12) !important; }',
 
 /* ══════════════════ 开场遮罩 ══════════════════ */
 '#' + INTRO_ID + ' {',
@@ -529,7 +528,7 @@ window.__ModuleLoader__.load({
                   el.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
                   el.style.setProperty('border', '0', 'important');
                   el.style.setProperty('box-shadow', 'none', 'important');
-                  el.style.setProperty('border-radius', '10px', 'important');
+                  el.style.setProperty('border-radius', '0', 'important');
                 }
                 if (cn.indexOf('bt-event') >= 0) {
                   el.style.setProperty('width', 'fit-content', 'important');
@@ -546,29 +545,37 @@ window.__ModuleLoader__.load({
                 }
               }
             };
-            var wxDarkAncestor = function (el, maxUp) {
-              var p = el.parentElement, n = 0;
-              var lim = maxUp || 6;
-              while (p && n < lim) {
-                var s = window.getComputedStyle(p);
-                var m = (s.backgroundColor || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
-                if (m) {
-                  var al = m[4] ? parseFloat(m[4]) : 1;
-                  var lum = (parseInt(m[1], 10) + parseInt(m[2], 10) + parseInt(m[3], 10)) / 3;
-                  if (al > 0.3 && lum < 110) return true;
+            /* 浅底元素自查：应用遗留的浅米底（按钮/代码块/横幅）在深色界面上会把白字吞掉，按计算色动态压深 */
+            var wxFixLight = function () {
+              try {
+                var bs = document.querySelectorAll('button, [class*="GRgSLq_add"], [class*="md-code-block"], [class*="_block_kjs70_"], [class*="_bannerWrap_kjs70_"], [class*="_banner_kjs70_"]');
+                for (var i = 0; i < bs.length; i++) {
+                  var el = bs[i];
+                  var cs = window.getComputedStyle(el);
+                  var m = (cs.backgroundColor || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+                  if (!m) continue;
+                  var al = m[4] === undefined ? 1 : parseFloat(m[4]);
+                  if (al < 0.3) continue;
+                  if ((parseInt(m[1], 10) + parseInt(m[2], 10) + parseInt(m[3], 10)) / 3 < 170) continue;
+                  el.style.setProperty('background-color', 'rgba(0,0,0,.46)', 'important');
+                  el.style.setProperty('background-image', 'none', 'important');
+                  el.style.setProperty('box-shadow', 'none', 'important');
+                  el.style.setProperty('border-color', 'rgba(214,178,112,.24)', 'important');
                 }
-                p = p.parentElement; n++;
-              }
-              return false;
+              } catch (e9) {}
             };
             var wxPaint = function () {
               try {
                 var late = document.getElementById('dsh-wuxia-late');
-                if (!late) { late = document.createElement('style'); late.id = 'dsh-wuxia-late'; }
-                late.textContent = 'html body [class*="an3WzG_header"]::before, html body [class*="an3WzG_header"]::after{background:none!important;background-image:none!important;box-shadow:none!important;border:0!important}html body [class*="an3WzG_header"]{background:transparent!important;background-image:none!important;box-shadow:none!important}';
-                (document.head || document.documentElement).appendChild(late);
+                var head = document.head || document.documentElement;
+                if (!late) {
+                  late = document.createElement('style'); late.id = 'dsh-wuxia-late';
+                  late.textContent = 'html body [class*="an3WzG_header"]::before, html body [class*="an3WzG_header"]::after{background:none!important;background-image:none!important;box-shadow:none!important;border:0!important}html body [class*="an3WzG_header"]{background:transparent!important;background-image:none!important;box-shadow:none!important}';
+                }
+                if (late.parentNode !== head || head.lastElementChild !== late) head.appendChild(late);
               } catch (e0) {}
               wxPanels();
+              wxFixLight();
               wxClearSidebar();
               var root = document.body;
               var all = root.querySelectorAll('*');
@@ -584,7 +591,7 @@ window.__ModuleLoader__.load({
               }
             };
             wxPaint();
-            setInterval(wxPaint, 1200);
+            setInterval(wxPaint, 2400);
             try {
               var wxPending = false;
               var wxReapply = function () {
@@ -596,7 +603,6 @@ window.__ModuleLoader__.load({
               wxMo.observe(document.body, { attributes: true, attributeFilter: ['style', 'class'], subtree: true, childList: true });
             } catch (e3) {}
           } catch (e) {}
-          var usedData = false;
           var markReady = function () {
             try { wrap.setAttribute('data-ready', '1'); } catch (e) {}
           };
@@ -755,7 +761,6 @@ window.__ModuleLoader__.load({
             window.__wuxia = {
               build: BUILD, applied: true,
               replay: function () {
-                try { sessionStorage.removeItem(STATE_KEY); } catch (e) {}
                 state.revealed = false; state.risen = false; state.usedData = false; state.introBuilt = false;
                 var old = document.getElementById(INTRO_ID);
                 if (old) { try { old.remove(); } catch (e) {} }
